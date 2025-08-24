@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เกมจับคู่การ์ด - Memory Card Game</title>
+    <!-- เชื่อมโยงไฟล์ CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="header">
+        <h1>🎮 เกมจับคู่การ์ด</h1>
+        
+        <div class="score-board">
+            <div class="score-item">
+                <h3>คะแนน</h3>
+                <span id="score">0</span>
+            </div>
+            <div class="score-item">
+                <h3>ครั้งที่พลิก</h3>
+                <span id="moves">0</span>
+            </div>
+            <div class="score-item">
+                <h3>เวลา</h3>
+                <span id="time">00:00</span>
+            </div>
+        </div>
+        
+        <button class="restart-btn" onclick="restartGame()">🔄 เริ่มเกมใหม่</button>
+    </div>
+
+    <div class="game-container" id="gameContainer">
+        <!-- การ์ดจะถูกสร้างด้วย JavaScript -->
+    </div>
+
+    <!-- หน้าต่างแสดงผลเมื่อเกมจบ -->
+    <div class="game-over" id="gameOver">
+        <div class="game-over-content">
+            <h2>🎉 ยินดีด้วย!</h2>
+            <p id="finalMessage">คุณจับคู่การ์ดได้ครบทุกใบแล้ว!</p>
+            <p id="finalStats"></p>
+            <button class="play-again-btn" onclick="restartGame()">เล่นใหม่อีกครั้ง</button>
+        </div>
+    </div>
+
+    <!-- เชื่อมโยงไฟล์ JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>

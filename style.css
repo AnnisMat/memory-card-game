@@ -1,0 +1,284 @@
+/* ========================================
+   รีเซ็ตและตั้งค่าพื้นฐาน
+   ======================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ========================================
+   สไตล์หลักของหน้าเว็บ
+   ======================================== */
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    color: white;
+}
+
+/* ========================================
+   ส่วนหัวของเกม
+   ======================================== */
+.header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.header h1 {
+    font-size: 2.5em;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+/* ========================================
+   กระดานแสดงคะแนน
+   ======================================== */
+.score-board {
+    display: flex;
+    gap: 30px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.score-item {
+    background: rgba(255, 255, 255, 0.2);
+    padding: 10px 20px;
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.score-item h3 {
+    font-size: 0.9em;
+    margin-bottom: 5px;
+    opacity: 0.8;
+}
+
+.score-item span {
+    font-size: 1.5em;
+    font-weight: bold;
+}
+
+/* ========================================
+   ปุ่มเริ่มเกมใหม่
+   ======================================== */
+.restart-btn {
+    background: #ff6b6b;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 25px;
+    font-size: 1.1em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+}
+
+.restart-btn:hover {
+    background: #ff5252;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 107, 107, 0.4);
+}
+
+/* ========================================
+   คอนเทนเนอร์เกม
+   ======================================== */
+.game-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    max-width: 400px;
+    width: 100%;
+}
+
+/* ========================================
+   สไตล์การ์ด
+   ======================================== */
+.card {
+    aspect-ratio: 1;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2em;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(5px);
+    position: relative;
+    overflow: hidden;
+}
+
+/* พื้นหลังการ์ดที่ยังไม่ได้พลิก */
+.card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    opacity: 0.8;
+    transition: opacity 0.3s ease;
+}
+
+/* ซ่อนพื้นหลังเมื่อพลิกการ์ด */
+.card.flipped::before {
+    opacity: 0;
+}
+
+/* เนื้อหาในการ์ด */
+.card-content {
+    position: relative;
+    z-index: 2;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+/* แสดงเนื้อหาเมื่อพลิกการ์ด */
+.card.flipped .card-content {
+    opacity: 1;
+}
+
+/* เอฟเฟ็กต์เมื่อ hover การ์ด */
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+/* สไตล์การ์ดที่พลิกแล้ว */
+.card.flipped {
+    background: rgba(255, 255, 255, 0.9);
+    color: #333;
+    transform: rotateY(0deg);
+}
+
+/* สไตล์การ์ดที่จับคู่สำเร็จ */
+.card.matched {
+    background: rgba(76, 175, 80, 0.3);
+    border-color: #4caf50;
+    cursor: default;
+    animation: matchedPulse 0.6s ease;
+}
+
+/* แอนิเมชันเมื่อจับคู่สำเร็จ */
+@keyframes matchedPulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+/* ========================================
+   หน้าต่างจบเกม
+   ======================================== */
+.game-over {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.game-over.show {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.game-over-content {
+    background: white;
+    color: #333;
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    max-width: 300px;
+    width: 90%;
+    transform: translateY(-50px);
+    transition: transform 0.3s ease;
+}
+
+.game-over.show .game-over-content {
+    transform: translateY(0);
+}
+
+.game-over h2 {
+    margin-bottom: 20px;
+    color: #4caf50;
+}
+
+.game-over p {
+    margin-bottom: 25px;
+    font-size: 1.1em;
+}
+
+/* ปุ่มเล่นใหม่ */
+.play-again-btn {
+    background: #4caf50;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 25px;
+    font-size: 1.1em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.play-again-btn:hover {
+    background: #45a049;
+}
+
+/* ========================================
+   Responsive Design - สำหรับมือถือ
+   ======================================== */
+@media (max-width: 480px) {
+    .header h1 {
+        font-size: 2em;
+    }
+    
+    .score-board {
+        gap: 15px;
+    }
+    
+    .score-item {
+        padding: 8px 15px;
+        font-size: 0.9em;
+    }
+    
+    .game-container {
+        gap: 10px;
+        max-width: 300px;
+    }
+    
+    .card {
+        font-size: 1.5em;
+    }
+}
+
+@media (max-width: 320px) {
+    .game-container {
+        max-width: 250px;
+        gap: 8px;
+    }
+    
+    .card {
+        font-size: 1.2em;
+    }
+}
