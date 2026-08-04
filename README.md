@@ -1,56 +1,57 @@
-✨ คุณสมบัติหลัก:
-🎮 เกมเพลย์: จับคู่การ์ดสัญลักษณ์เหมือนกัน (8คู่ = 16ใบ)
-📊 คะแนน: แสดงคะแนน เวลา และจำนวนครั้งที่พลิก
-🔄 ปุ่มเริ่มใหม่: เล่นซ้ำได้ตลอดเวลา
-📱 Responsive: ใช้งานได้ทั้งเดสก์ท็อปและมือถือ
+# 🧠 MindFlip - Modern Web Memory Match Game
 
-🎯 วิธีเล่น:
-คลิกการ์ดเพื่อพลิกและดูสัญลักษณ์
-จำตำแหน่งของสัญลักษณ์แต่ละอัน
-หาคู่ของการ์ดให้ครบทุกคู่
-พยายามจับคู่ให้ได้ในเวลาที่เร็วที่สุด!
+> **MindFlip** คือโปรเจกต์เว็บเกมจับคู่การ์ดระดับพรีเมียม พัฒนาด้วย **Vanilla JavaScript (ES6+), HTML5 Semantic & Modern CSS** โดยไม่พึ่งพา Framework หรือ External Media Assets ภายนอก แสดงถึงทักษะการเขียนโปรเจกต์ที่ทรงประสิทธิภาพ คลีน และเข้าถึงง่าย (Web Accessibility)
 
-🎨 การออกแบบ:
-สีสันทันสมัย: ไล่เฉดสีน้ำเงิน-ม่วง พร้อมเอฟเฟ็กต์แก้ว
-แอนิเมชั่น: การ์ดพลิกนุ่มนวล มีเอฟเฟ็กต์ hover
-UI เรียบง่าย: เข้าใจง่าย ใช้งานสะดวก
+---
 
-💯 ระบบคะแนน:
-+100 คะแนนต่อคู่ที่จับได้
--10 คะแนนเมื่อจับคู่ผิด
-โบนัสเวลา: จับคู่เร็ว = คะแนนมากกว่า
+## 🌟 จุดเด่นและทางเทคนิคที่น่าสนใจ (Technical Highlights for Recruiters)
 
-1. index.html - โครงสร้างหน้าเว็บ
+### 🎨 1. Pure CSS 3D Glassmorphism UI
+* **3D Perspective Flip**: ใช้ CSS `perspective: 1000px` และ `transform-style: preserve-3d` เพื่อสร้างเอฟเฟกต์พลิกการ์ด 3 มิติลื่นไหลระดับ 60 FPS
+* **Glassmorphic Design**: ตกแต่งอินเทอร์เฟซสไตล์กระจกฝ้าด้วย `backdrop-filter: blur()`, CSS Custom Properties (Variables) และ Responsive Grid System
 
-มีการเชื่อมโยง CSS และ JavaScript
-โครงสร้าง HTML ของเกม
-ปุ่มและองค์ประกอบต่างๆ
+### 🔊 2. Web Audio API Synthesizer (Zero External Assets)
+* สังเคราะห์เสียงประกอบสดผ่าน **Web Audio API Context** (Oscillators, GainNodes, Exponential Ramps)
+* มีเอฟเฟกต์เสียง 4 แบบ: เสียงพลิกการ์ด (Sine Wave), เสียงจับคู่ถูก (Chime Chord), เสียงจับคู่ผิด (Sawtooth Wave) และเสียงฉลองชัยชนะ (Arpeggio Chord) **โดยไม่จำเป็นต้องโหลดไฟล์ `.mp3` / `.wav` ภายนอก**
 
-2. style.css - การตกแต่งและ Responsive
+### ♿ 3. Full Keyboard Accessibility (A11y)
+* รองรับการเล่นผ่านคีย์บอร์ดแบบ 100% (`tabindex="0"`, `role="button"`, `aria-label`, และรองรับปุ่ม `Enter` / `Space`)
+* ตกแต่ง `:focus-visible` เพื่อประสบการณ์ใช้งานที่เข้าถึงได้ง่ายสำหรับผู้พิการและผู้ใช้ทุกคน
 
-สไตล์ทันสมัยพร้อมเอฟเฟ็กต์แก้ว
-แอนิเมชันและ hover effects
-Responsive design สำหรับมือถือ
-มีคอมเมนต์แบ่งส่วนชัดเจน
+### ⚡ 4. Robust State Management & Bug Prevention
+* จัดการ Game State (Score, Combo, High Score, Timer, Hint, Sound, Pause) แบบ Vanilla JS แบบปลอดภัย
+* มีระบบป้องกัน **Race Condition** เช่น ล็อคการกดรัวขณะที่คำใบ้ (Hint) กำลังแสดง หรือเมื่อเปรียบเทียบการ์ดคู่ที่พลิก
+* บันทึกสถิติคะแนนสูงสุด (Best Score) ลงใน `LocalStorage` แยกตามระดับความยาก
 
-3. script.js - ลอจิกของเกม
+---
 
-ฟังก์ชันทั้งหมดของเกม
-การจัดการสถานะและคะแนน
-ระบบจับเวลาและการรีเซ็ต
-มีคอมเมนต์อธิบายแต่ละฟังก์ชัน
+## 🛠️ Tech Stack & Tools
 
-🚀 วิธีใช้งาน:
+- **Language**: Vanilla JavaScript (ES6+ Native API)
+- **Styling**: Modern CSS3 (CSS Grid, Flexbox, Custom Properties, Keyframe Animations)
+- **Iconography**: Font Awesome 6 (Vector Icons via CDN)
+- **Web APIs**: Web Audio API, LocalStorage API, HTML5 Canvas API (Confetti Engine)
 
-สร้างโฟลเดอร์ใหม่ สำหรับเกม
-บันทึกไฟล์ทั้ง 3 ลงในโฟลเดอร์เดียวกัน:
+---
 
-index.html
-style.css
-script.js
+## 📂 โครงสร้างซอร์สโค้ด (Project Architecture)
 
+```text
+memory-card-game/
+├── index.html       # Semantic HTML5 Structure, Control Panel & Victory Modal
+├── style.css        # Core Design System, 3D Animations & Responsive Breakpoints
+├── script.js        # Game Engine, Web Audio Synthesizer, State Management & Canvas Confetti
+└── README.md        # Comprehensive Portfolio Documentation
+```
 
-เปิดไฟล์ index.html ด้วยเว็บเบราว์เซอร์
-เริ่มเล่นได้เลย! 🎮
+---
 
-ไฟล์ทั้งหมดพร้อมใช้งาน มีโค้ดที่เข้าใจง่าย มีคอมเมนต์กำกับ และทำงานได้ทั้งเดสก์ท็อปและมือถือ
+## 🚀 การเปิดใช้งาน & Deploy (How to Run & Deploy)
+
+### 1. เปิดใช้งานแบบ Local
+เพียงเปิดไฟล์ `index.html` ผ่าน Web Browser (Chrome, Edge, Firefox, Safari) หรือรันผ่าน Live Server ก็สามารถทดสอบเล่นได้ทันที
+
+### 2. แนะนำการนำขึ้นพอร์ตฟอลิโอ (Live Demo Deployment)
+เพื่อนำไปใส่ใน Resume หรือ LinkedIn แนะนำนำขึ้น **GitHub Pages** หรือ **Vercel**:
+- **GitHub Pages**: อัปโหลดขึ้น GitHub Repository -> ไปที่ Settings > Pages -> เลือก Branch `main` -> บันทึกเรียบร้อย!
+- **Vercel / Netlify**: ลากโฟลเดอร์โครงการไปวางที่ Vercel / Netlify Dashboard เพื่อรับ URL Live Demo ได้ฟรีภายใน 30 วินาที!

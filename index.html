@@ -1,49 +1,125 @@
 <!DOCTYPE html>
 <html lang="th">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>เกมจับคู่การ์ด - Memory Card Game</title>
-    <!-- เชื่อมโยงไฟล์ CSS -->
+    <title>MindFlip - Card Memory Game</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-    <div class="header">
-        <h1>🎮 เกมจับคู่การ์ด</h1>
-        
-        <div class="score-board">
-            <div class="score-item">
-                <h3>คะแนน</h3>
-                <span id="score">0</span>
+    <canvas id="confettiCanvas"></canvas>
+
+    <div class="app-container">
+        <header class="header">
+            <h1><i class="fa-solid fa-gamepad"></i> MindFlip</h1>
+            <p class="subtitle">ทดสอบความจำและความไวของคุณ!</p>
+
+            <div class="controls-bar">
+                <div class="control-group">
+                    <label for="difficultySelect"><i class="fa-solid fa-sliders"></i> ระดับความยาก:</label>
+                    <select id="difficultySelect" onchange="changeSettings()">
+                        <option value="easy">ง่าย (12 ใบ)</option>
+                        <option value="medium" selected>ปานกลาง (16 ใบ)</option>
+                        <option value="hard">ยาก (20 ใบ)</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label for="themeSelect"><i class="fa-solid fa-shapes"></i> ธีมการ์ด:</label>
+                    <select id="themeSelect" onchange="changeSettings()">
+                        <option value="emojis">เทคโนโลยี & ไอที</option>
+                        <option value="animals">สัตว์น่ารัก</option>
+                        <option value="food">อาหาร & เครื่องดื่ม</option>
+                        <option value="sports">กีฬา & กิจกรรม</option>
+                    </select>
+                </div>
+
+                <div class="btn-group">
+                    <button id="soundBtn" class="icon-btn" onclick="toggleSound()" title="ปิด/เปิดเสียง"><i
+                            class="fa-solid fa-volume-high"></i></button>
+                    <button id="hintBtn" class="action-btn hint-btn" onclick="useHint()" title="แอบดูคำใบ้"><i
+                            class="fa-solid fa-lightbulb"></i> คำใบ้ (<span id="hintCount">3</span>)</button>
+                    <button id="pauseBtn" class="action-btn pause-btn" onclick="togglePause()"><i
+                            class="fa-solid fa-pause"></i> พัก</button>
+                    <button class="action-btn restart-btn" onclick="restartGame()"><i
+                            class="fa-solid fa-rotate-right"></i> เริ่มใหม่</button>
+                </div>
             </div>
-            <div class="score-item">
-                <h3>ครั้งที่พลิก</h3>
-                <span id="moves">0</span>
+
+            <div class="score-board">
+                <div class="score-item">
+                    <span class="label"><i class="fa-solid fa-star"></i> คะแนน</span>
+                    <span id="score" class="value">0</span>
+                </div>
+                <div class="score-item">
+                    <span class="label"><i class="fa-solid fa-fire"></i> คอมโบ</span>
+                    <span id="combo" class="value highlight">x1</span>
+                </div>
+                <div class="score-item">
+                    <span class="label"><i class="fa-solid fa-hand-pointer"></i> จำนวนพลิก</span>
+                    <span id="moves" class="value">0</span>
+                </div>
+                <div class="score-item">
+                    <span class="label"><i class="fa-solid fa-clock"></i> เวลา</span>
+                    <span id="time" class="value">00:00</span>
+                </div>
+                <div class="score-item best-score-item">
+                    <span class="label"><i class="fa-solid fa-trophy"></i> สถิติสูงสุด</span>
+                    <span id="bestScore" class="value">0</span>
+                </div>
             </div>
-            <div class="score-item">
-                <h3>เวลา</h3>
-                <span id="time">00:00</span>
+        </header>
+
+        <main class="game-wrapper">
+            <div class="game-container" id="gameContainer"></div>
+
+            <div class="pause-overlay" id="pauseOverlay">
+                <div class="pause-card">
+                    <h2><i class="fa-solid fa-pause"></i> พักเกม</h2>
+                    <p>กดปุ่มด้านล่างเพื่อเล่นต่อ</p>
+                    <button class="play-again-btn" onclick="togglePause()"><i class="fa-solid fa-play"></i>
+                        เล่นต่อ</button>
+                </div>
+            </div>
+        </main>
+
+        <div class="game-over" id="gameOver">
+            <div class="game-over-content">
+                <div class="trophy"><i class="fa-solid fa-trophy"></i></div>
+                <h2>ยินดีด้วย! จับคู่สำเร็จ!</h2>
+                <div class="stars" id="starRating"></div>
+                <p id="finalMessage">ยอดเยี่ยมมาก!</p>
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <span class="stat-label"><i class="fa-solid fa-award"></i> คะแนนรวม</span>
+                        <span id="finalScore" class="stat-val">0</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-label"><i class="fa-solid fa-clock"></i> เวลาที่ใช้</span>
+                        <span id="finalTime" class="stat-val">00:00</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-label"><i class="fa-solid fa-hand-pointer"></i> พลิกการ์ด</span>
+                        <span id="finalMoves" class="stat-val">0</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-label"><i class="fa-solid fa-fire"></i> คอมโบสูงสุด</span>
+                        <span id="maxCombo" class="stat-val">x1</span>
+                    </div>
+                </div>
+                <button class="play-again-btn" onclick="restartGame()"><i class="fa-solid fa-rotate-right"></i>
+                    เล่นใหม่อีกครั้ง</button>
             </div>
         </div>
-        
-        <button class="restart-btn" onclick="restartGame()">🔄 เริ่มเกมใหม่</button>
     </div>
 
-    <div class="game-container" id="gameContainer">
-        <!-- การ์ดจะถูกสร้างด้วย JavaScript -->
-    </div>
-
-    <!-- หน้าต่างแสดงผลเมื่อเกมจบ -->
-    <div class="game-over" id="gameOver">
-        <div class="game-over-content">
-            <h2>🎉 ยินดีด้วย!</h2>
-            <p id="finalMessage">คุณจับคู่การ์ดได้ครบทุกใบแล้ว!</p>
-            <p id="finalStats"></p>
-            <button class="play-again-btn" onclick="restartGame()">เล่นใหม่อีกครั้ง</button>
-        </div>
-    </div>
-
-    <!-- เชื่อมโยงไฟล์ JavaScript -->
     <script src="script.js"></script>
 </body>
+
 </html>
